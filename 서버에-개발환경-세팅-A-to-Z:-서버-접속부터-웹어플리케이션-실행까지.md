@@ -100,13 +100,13 @@ git version 1.7.9.5
 - 참고: http://youtu.be/MkMyNEaCDeY
 
 1) 번거롭지만 간단한 방법
-* 톰캣폴더/webapps/ROOT 디렉토리의 이름을 바꾼다 or 지운다.
+* `톰캣폴더/webapps/ROOT` 디렉토리의 이름을 바꾼다 or 지운다.
 * 압축이 풀린 프로젝트 디렉토리의 이름을 ROOT로 바꾼다.
 * 그리고 우리가 배포했던 war파일을 지운다.
 * 문제점: 새롭게 빌드하여 압축을 풀면, 그 때의 이름은 ROOT가 아니기 때문에, 매번 압축이 풀린 폴더의 이름을 바꿔주거나 메이븐 빌드시 final name을 ROOT로 해주어야 한다.(참고. war파일 이름 바꾸기. build아래에 <fileName>추가) 후자의 경우 프로젝트 네임이 ROOT가 되므로 프로젝트 정체성을 잃을 수 있다.
 
 2) 한번 설정해두면 편한 방법 
-* 톰캣폴더/conf/server.xml을 열어보자.(검색: tomcat context 설정)
+* `톰캣폴더/conf/server.xml`을 열어보자.(검색: tomcat context 설정)
 * server.xml 아래에 <Context path="" docBase="프로젝트 디렉토리 상대주소" reloadable="false"></Context> 추가
 * 주의할 점: 톰캣이 바라보는 디렉토리가 메이븐에서 실제 빌드하는 디렉토리면 재빌드할 때 서비스가 중단될 수 있다. 이전에 빌드해놓은 것을 복사해서 톰캣이 바라보도록 해야 한다. webapps아래에 복사해두는 게 맘 편한듯! :) 
 
@@ -114,20 +114,20 @@ git version 1.7.9.5
 - 참고: http://youtu.be/X6UgSdjvrBU
 
 1) 처음으로 git clone한 뒤 해야하는 작업들
-- git clone 우리_github_주소
-- cd 2015-01-HUDIWEB-CHOCOBANANA
-- mvn clean package
-- 톰캣폴더/bin/./shutdown.sh
-- rsync -avr 프로젝트폴더/target/ubuntudo 톰캣폴더/webapps (rsync 명령어 검색해보는 걸 추천!)
-- 톰캣폴더/bin/./startup.sh
+- `git clone 우리_github_주소`
+- `cd 2015-01-HUDIWEB-CHOCOBANANA`
+- `mvn clean package`
+- `톰캣폴더/bin/./shutdown.sh`
+- `rsync -avr 프로젝트폴더/target/ubuntudo 톰캣폴더/webapps` (rsync 명령어 검색해보는 걸 추천!)
+- `톰캣폴더/bin/./startup.sh`
 
 2) 그 이후 github에 변동사항 올라왔을 때 해야하는 작업들
-- cd 2015-01-HUDIWEB-CHOCOBANANA
-- git pull
-- mvn clean package
-- 톰캣폴더/bin/./shutdown.sh
-- rsync -avr 프로젝트폴더/target/ubuntudo 톰캣폴더/webapps (rsync 명령어 검색해보는 걸 추천!)
-- 톰캣폴더/bin/./startup.sh
+- `cd 2015-01-HUDIWEB-CHOCOBANANA`
+- `git pull`
+- `mvn clean package`
+- `톰캣폴더/bin/./shutdown.sh`
+- `rsync -avr 프로젝트폴더/target/ubuntudo 톰캣폴더/webapps` (rsync 명령어 검색해보는 걸 추천!)
+- `톰캣폴더/bin/./startup.sh`
 
 3) 2의 과정이 매번 github에 변동사항이 있을 때마다 반복되는 작업이므로 shell 스크립팅 해서 저장해둔다!
 - 참고: http://youtu.be/X6UgSdjvrBU
