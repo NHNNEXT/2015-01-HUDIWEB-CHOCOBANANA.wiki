@@ -1,5 +1,6 @@
 ### 기획 / 프로젝트 관리
 - [Feature List(google doc)](https://docs.google.com/spreadsheets/d/1c-PqA_S6XCr2ZoUYuI3fFC8MRFTw91GkeS5TXOk5ENk/edit?usp=sharing)
+- [포토샵 파일](http://adobe.ly/1F5vR3G)
 
 ### 개발
 - [[서버셋팅과정|서버에-개발환경-세팅-A-to-Z:-서버-접속부터-웹어플리케이션-실행까지]]
@@ -25,4 +26,3 @@
 
 ### 교수님 코멘트
 - [[week 4|0330 교수님 코멘트 정리]]
-
