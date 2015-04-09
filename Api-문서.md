@@ -21,8 +21,8 @@
     "pName": "개인",
 	"title" : "HCI 3주차 숙제",
 	"contents" : "",
-	"duedate" : "2014.05.15",
+	"duedate" : "2014.05.19",
     "last_editer_id" : "1"
  }
-]
+] //데이터는 duedate순으로 정렬되어 와야한다. 
 ```
