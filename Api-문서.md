@@ -15,7 +15,7 @@
     "last_editer_id" : "1"
   },
   {
-	"tid" : "1",
+	"tid" : "2",
 	"assigner_id" : "1",
 	"pid" : "-1",
     "pName": "개인",
