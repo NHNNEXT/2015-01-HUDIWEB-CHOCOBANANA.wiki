@@ -1,5 +1,5 @@
 #### 개인별페이지의 todo list 가져오기
-- url: /personal GET
+- url: GET /personal 
 - 설명: 세션에 저장되어 있는 user id의 완료되지 않은 todo list를 json으로 보내준다.
 - 서버에서 오는 데이터 예시:
 ```json
