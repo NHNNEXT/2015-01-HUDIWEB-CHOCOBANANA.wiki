@@ -87,9 +87,13 @@
     - handled_time: 현재시간을 입력
     - tid: todo 테이블에 insert된 정보로 select-insert 함
     - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
+ - todo_user_relation(update)
+    - tid: (변경 없음)
+    - uid: (변경 없음)
+    - status: "수정됨"으로 업데이트.
+      - todo 수정을 요청한 사용자의 정보만 update 해야 함.
 1. todo를 완료할 때의 flow
- - todo를 변경할 때와 동일. 
- - 대신 status(completed)의 값은 "완료"
+ - 개인 todo: todo 테이블과 todo_user_relation 모두 status(completed)의 값을 "완료"로.
+ - 파티 todo: todo_user_relation만 status(completed)의 값을 "완료"로.
 1. todo를 삭제할 때의 flow
- - todo를 변경할 때와 동일. 
- - 대신 status(completed)의 값은 "삭제"
+ - 삭제는 나중에 정의하자...
