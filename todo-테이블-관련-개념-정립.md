@@ -11,7 +11,7 @@
    - todo_history 테이블엔 해당 todo 관련 트랜잭션 발생시마다 새로운 row를 insert 한다. 따라서 todo_history 테이블에 존재하는 해당 todo 관련 row의 개수는 해당 todo 관련 트랜잭션의 수와 같다.
    - 다시 말하면, 위 수식은 다음과 같이 변경해도 성립한다.
    ```
-   r = todo_history의 row의 개수 + todo의 row의 개수
+   r = todo_history테이블에 존재하는 row의 개수 + todo테이블에 존재하는 row의 개수
    ```
 1. 용도별 todo 조회 방법
    - 진행중인 todo 조회
