@@ -73,4 +73,4 @@
 
 1. todo를 삭제할 때의 flow
    - todo를 변경할 때와 동일. 
-   - 대신 status(completed)의 값은 "완료"
+   - 대신 status(completed)의 값은 "삭제"
