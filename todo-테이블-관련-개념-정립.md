@@ -1,0 +1,75 @@
+# todo 테이블 관련 개념 정립
+
+(각역할을 담당하는 클래스와 메소드에 대한 문서는 추후 작성 예정)
+
+1. DB에 저장하는 row의 개수
+   - 특정 todo와 관련해 발생한 트랜잭션의 수를 `n`이라 할 때, DB에 특정 todo 관련 row의 개수 `r`은 다음과 같이 정의한다.
+   - ```
+   r = n + 1
+   ```
+   - todo 테이블엔 todo 최초 생성시 1건의 insert를 수행하며 이후의 트랜잭션에 대해서는 update만 수행한다. 따라서 todo 테이블에 특정 todo와 관련된 row는 언제나 `1`개이다.
+   - todo_history 테이블엔 해당 todo 관련 트랜잭션 발생시마다 새로운 row를 insert 한다. 따라서 todo_history 테이블에 존재하는 해당 todo 관련 row의 개수는 해당 todo 관련 트랜잭션의 수와 같다.
+   - 다시 말하면, 위 수식은 다음과 같이 변경해도 성립한다.
+   - ```
+   r = todo_history의 row의 개수 + todo의 row의 개수
+   ```
+1. 용도별 todo 조회 방법
+   - 진행중인 todo 조회
+     - todo 테이블에서 status가 ( !완료 && !삭제 )인 row를 조회.
+   - 완료된 todo 조회
+     - todo 테이블에서 status가 ( 완료 )인 row를 조회.
+   - 삭제된 todo 조회
+     - todo 테이블에서 status가 ( 삭제 )인 row를 조회.
+   - todo의 history 조회
+     - history 테이블에서 해당 todo의 tid로 조회.
+
+1. 최초 todo를 생성할 때의 flow
+   - todo 테이블 먼저 insert를 한다.
+   - 이때 생성된 todo의 tid를 조회해 서버로 가져온다.
+   - 이 tid를 이용해 지금 insert 한 row를 todo history 테이블로 select-insert하며, todo history 테이블에 없는 일부 정보는 추가한다.
+   - todo(insert)
+     - tid: auto increment를 이용해 자동 생성
+     - handler_id(assigner_id): 해당 todo 생성을 요청한 유저의 id
+     - pid: 화면으로부터 전달받은 값(개인 todo일 땐 화면에서 -1을 전달해줘야 함)
+     - title: 화면으로부터 전달받은 값
+     - contents: 화면으로부터 전달받은 값
+     - duedate: 화면으로부터 전달받은 값
+     - status(completed): "보통(할당됨. 수정이나 삭제된적 없음)"
+   - todo_history(insert)
+     - hid: auto increment를 이용해 자동 생성
+     - title: todo 테이블에 insert된 정보로 select-insert 함
+     - contents: todo 테이블에 insert된 정보로 select-insert 함
+     - duedate: todo 테이블에 insert된 정보로 select-insert 함
+     - status(completed): todo 테이블에 insert된 정보로 select-insert 함
+     - edited_time: 현재시간을 입력
+     - tid: todo 테이블에 insert된 정보로 select-insert 함
+     - handler_id(editer_id): 해당 todo를 최초 생성한 유저의 id
+
+1. todo를 변경할 때의 flow
+   - 화면해서 전달받은 tid를 이용하여 todo 테이블에서 해당 row를 update한다.
+   - 다시 그 tid를 이용하여 todo 테이블에서 해당 row를 todo history 테이블로 select-insert하며, todo history 테이블에 없는 일부 정보는 추가한다.
+   - todo(update)
+     - tid: (변경 없음)
+     - handler_id(assigner_id): 현재 수정 작업을 요청한 유저의 아이디로 업데이트
+     - pid: (변경 없음)
+     - title: 화면으로부터 전달받은 값으로 업데이트
+     - contents: 화면으로부터 전달받은 값으로 업데이트
+     - duedate: 화면으로부터 전달받은 값으로 업데이트
+     - status(completed): "수정됨"으로 업데이트
+   - todo_history(insert)
+     - hid: auto increment를 이용해 자동 생성
+     - title: todo 테이블에 insert된 정보로 select-insert 함
+     - contents: todo 테이블에 insert된 정보로 select-insert 함
+     - duedate: todo 테이블에 insert된 정보로 select-insert 함
+     - status(completed): todo 테이블에 insert된 정보로 select-insert 함
+     - edited_time: 현재시간을 입력
+     - tid: todo 테이블에 insert된 정보로 select-insert 함
+     - handler_id(editer_id): 해당 todo를 최초 생성한 유저의 id
+
+1. todo를 완료할 때의 flow
+   - todo를 변경할 때와 동일. 
+   - 대신 status(completed)의 값은 "완료"
+
+1. todo를 삭제할 때의 flow
+   - todo를 변경할 때와 동일. 
+   - 대신 status(completed)의 값은 "완료"
