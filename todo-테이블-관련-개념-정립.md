@@ -14,9 +14,18 @@
    - todo_user_relation 테이블엔 해당 todo를 할당받은 user 수만큼의 row를 insert한다.
    - 다시 말하면, 위 수식은 다음과 같이 변경해도 성립한다.
    ```
-   r = todo_history테이블에 존재하는 row의 개수 + todo_user_relation테이블에 존재하는 row의 개수 + todo테이블에 존재하는 row의 개수
+   r = todo_history테이블에 존재하는 row의 개수
+      + todo_user_relation테이블에 존재하는 row의 개수
+      + todo테이블에 존재하는 row의 개수
    ```
-1. 용도별 todo 조회 방법
+1. todo 소유 주체별 조회 방법
+   - user의 todo를 조회
+     - todo 테이블과 todo_user_relation 테이블에서 tid 칼럼을 join하여 조회함.
+     - where절은 todo_user_relation 테이블의 uid 칼럼을 이용함.
+   - party의 todo를 조회
+     - todo 테이블만으로 조회 가능
+     - where절은 todo 테이블의 pid 칼럼을 이용함.
+1. todo 상태별 조회 방법
    - 진행중인 todo 조회
      - todo 테이블에서 status가 ( !완료 && !삭제 )인 row를 조회.
    - 완료된 todo 조회
