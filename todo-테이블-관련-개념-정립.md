@@ -37,20 +37,21 @@
      - status(completed): "보통(할당됨. 수정이나 삭제된적 없음)"
    - todo_history(insert)
      - hid: auto increment를 이용해 자동 생성
+     - tid: todo 테이블에 insert된 정보로 select-insert 함
+     - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
+     - pid: todo 테이블에 insert된 정보로 select-insert 함
      - title: todo 테이블에 insert된 정보로 select-insert 함
      - contents: todo 테이블에 insert된 정보로 select-insert 함
      - duedate: todo 테이블에 insert된 정보로 select-insert 함
      - status(completed): todo 테이블에 insert된 정보로 select-insert 함
      - edited_time: 현재시간을 입력
-     - tid: todo 테이블에 insert된 정보로 select-insert 함
-     - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
 
 1. todo를 변경할 때의 flow
    - 화면해서 전달받은 tid를 이용하여 todo 테이블에서 해당 row를 update한다.
    - 다시 그 tid를 이용하여 todo 테이블에서 해당 row를 todo history 테이블로 select-insert하며, todo history 테이블에 없는 일부 정보는 추가한다.
    - todo(update)
      - tid: (변경 없음)
-     - handler_id(assigner_id): 현재 수정 작업을 요청한 유저의 아이디로 업데이트
+     - handler_id(assigner_id): 현재 수정 작업을 요청한 유저의 아이디를 화면에서 받아와 업데이트
      - pid: (변경 없음)
      - title: 화면으로부터 전달받은 값으로 업데이트
      - contents: 화면으로부터 전달받은 값으로 업데이트
