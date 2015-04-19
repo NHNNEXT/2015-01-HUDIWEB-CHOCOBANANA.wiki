@@ -37,7 +37,7 @@
      - status(completed): "보통(할당됨. 수정이나 삭제된적 없음)"
    - todo_history(insert)
      - hid: auto increment를 이용해 자동 생성
-     - tid: todo 테이블에 insert된 정보로 select-insert 함
+     - tid: 신규 todo 입력 직후에 최신 tid를 조회해서 사용
      - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
      - pid: todo 테이블에 insert된 정보로 select-insert 함
      - title: todo 테이블에 insert된 정보로 select-insert 함
