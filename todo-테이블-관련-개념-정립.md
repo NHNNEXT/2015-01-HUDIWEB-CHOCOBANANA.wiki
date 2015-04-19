@@ -63,7 +63,7 @@
      - contents: todo 테이블에 insert된 정보로 select-insert 함
      - duedate: todo 테이블에 insert된 정보로 select-insert 함
      - status(completed): todo 테이블에 insert된 정보로 select-insert 함
-     - edited_time: 현재시간을 입력
+     - handled_time: 현재시간을 입력
      - tid: todo 테이블에 insert된 정보로 select-insert 함
      - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
 
