@@ -43,7 +43,7 @@
      - status(completed): todo 테이블에 insert된 정보로 select-insert 함
      - edited_time: 현재시간을 입력
      - tid: todo 테이블에 insert된 정보로 select-insert 함
-     - handler_id(editer_id): 해당 todo를 최초 생성한 유저의 id
+     - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
 
 1. todo를 변경할 때의 flow
    - 화면해서 전달받은 tid를 이용하여 todo 테이블에서 해당 row를 update한다.
