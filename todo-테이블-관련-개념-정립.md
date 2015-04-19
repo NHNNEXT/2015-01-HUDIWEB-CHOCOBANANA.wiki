@@ -18,11 +18,14 @@
       + todo_user_relation테이블에 존재하는 row의 개수
       + todo테이블에 존재하는 row의 개수
    ```
-
 1. 최초 todo를 생성할 때의 flow
-   - todo 테이블 먼저 insert를 한다.
-   - 이때 생성된 todo의 tid를 조회해 서버로 가져온다.
-   - 이 tid를 이용해 지금 insert 한 row를 todo history 테이블로 select-insert하며, todo history 테이블에 없는 일부 정보는 추가한다.
+   - todo를 insert 하기 전에 todo 테이블에서 `max(tid) + 1`을 실행해 새로 생성할 todod에서 사용할 tid를 만든다.
+   - todo 테이블
+     - 새 tid와 화면에서 전달받은 값을 insert 한다.
+   - todo_history 테이블
+     - 위에서 가져온 tid를 이용해 지금 insert 한 row를 todo history 테이블로 select-insert하며, todo history 테이블에 없는 일부 정보는 추가한다.
+   - todo_user_relation 테이블
+     - 화면에서 전송받은 pid가 -1이라면(개인 todo라면) 
    - todo(insert)
      - tid: auto increment를 이용해 자동 생성
      - handler_id(assigner_id): 해당 todo 생성을 요청한 유저의 id
