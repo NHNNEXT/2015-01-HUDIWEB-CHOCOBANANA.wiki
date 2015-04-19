@@ -3,21 +3,21 @@
 (각역할을 담당하는 클래스와 메소드에 대한 문서는 추후 작성 예정)
 
 1. DB에 저장하는 row의 개수
-   - 특정 todo와 관련해 발생한 트랜잭션의 수를 `n`이라 하자.
-   - 해당 todo를 할당받은 user의 수를 `u`라 하자.
-   - 이때, DB의 모든 테이블 안에 특정 todo 관련 row의 전체 개수 `r`은 다음과 같이 정의한다.
-   ```
-   r = n + u + 1
-   ```
-   - todo 테이블엔 todo 최초 생성시 1건의 insert를 수행하며 이후의 트랜잭션에 대해서는 update만 수행한다. 따라서 todo 테이블에 특정 todo와 관련된 row는 언제나 `1`개이다.
-   - todo_history 테이블엔 해당 todo 관련 트랜잭션 발생시마다 새로운 row를 insert 한다. 따라서 todo_history 테이블에 존재하는 해당 todo 관련 row의 개수는 해당 todo 관련 트랜잭션의 수와 같다.
-   - todo_user_relation 테이블엔 해당 todo를 할당받은 user 수만큼의 row를 insert한다.
-   - 다시 말하면, 위 수식은 다음과 같이 변경해도 성립한다.
-   ```
-   r = todo_history테이블에 존재하는 row의 개수
-      + todo_user_relation테이블에 존재하는 row의 개수
-      + todo테이블에 존재하는 row의 개수
-   ```
+ - 특정 todo와 관련해 발생한 트랜잭션의 수를 `n`이라 하자.
+ - 해당 todo를 할당받은 user의 수를 `u`라 하자.
+ - 이때, DB의 모든 테이블 안에 특정 todo 관련 row의 전체 개수 `r`은 다음과 같이 정의한다.
+ ```
+ r = n + u + 1
+ ```
+ - todo 테이블엔 todo 최초 생성시 1건의 insert를 수행하며 이후의 트랜잭션에 대해서는 update만 수행한다. 따라서 todo 테이블에 특정 todo와 관련된 row는 언제나 `1`개이다.
+ - todo_history 테이블엔 해당 todo 관련 트랜잭션 발생시마다 새로운 row를 insert 한다. 따라서 todo_history 테이블에 존재하는 해당 todo 관련 row의 개수는 해당 todo 관련 트랜잭션의 수와 같다.
+ - todo_user_relation 테이블엔 해당 todo를 할당받은 user 수만큼의 row를 insert한다.
+ - 다시 말하면, 위 수식은 다음과 같이 변경해도 성립한다.
+ ```
+ r = todo_history테이블에 존재하는 row의 개수
+    + todo_user_relation테이블에 존재하는 row의 개수
+    + todo테이블에 존재하는 row의 개수
+ ```
 1. 최초 todo를 생성할 때의 flow
    - todo를 insert 하기 전에 todo 테이블에서 `max(tid) + 1`을 실행해 새로 생성할 todod에서 사용할 tid를 만든다.
    - todo 테이블
