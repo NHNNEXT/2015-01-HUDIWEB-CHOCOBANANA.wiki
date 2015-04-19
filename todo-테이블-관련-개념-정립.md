@@ -18,22 +18,6 @@
       + todo_user_relation테이블에 존재하는 row의 개수
       + todo테이블에 존재하는 row의 개수
    ```
-1. todo 소유 주체별 조회 방법
-   - user의 todo를 조회
-     - todo 테이블과 todo_user_relation 테이블에서 tid 칼럼을 join하여 조회함.
-     - where절은 todo_user_relation 테이블의 uid 칼럼을 이용함.
-   - party의 todo를 조회
-     - todo 테이블만으로 조회 가능
-     - where절은 todo 테이블의 pid 칼럼을 이용함.
-1. todo 상태별 조회 방법
-   - 진행중인 todo 조회
-     - todo 테이블에서 status가 ( !완료 && !삭제 )인 row를 조회.
-   - 완료된 todo 조회
-     - todo 테이블에서 status가 ( 완료 )인 row를 조회.
-   - 삭제된 todo 조회
-     - todo 테이블에서 status가 ( 삭제 )인 row를 조회.
-   - todo의 history 조회
-     - history 테이블에서 해당 todo의 tid로 조회.
 
 1. 최초 todo를 생성할 때의 flow
    - todo 테이블 먼저 insert를 한다.
@@ -57,6 +41,22 @@
      - duedate: todo 테이블에 insert된 정보로 select-insert 함
      - status(completed): todo 테이블에 insert된 정보로 select-insert 함
      - edited_time: 현재시간을 입력
+1. todo 소유 주체별 조회 방법
+   - user의 todo를 조회
+     - todo 테이블과 todo_user_relation 테이블에서 tid 칼럼을 join하여 조회함.
+     - where절은 todo_user_relation 테이블의 uid 칼럼을 이용함.
+   - party의 todo를 조회
+     - todo 테이블만으로 조회 가능
+     - where절은 todo 테이블의 pid 칼럼을 이용함.
+1. todo 상태별 조회 방법
+   - 진행중인 todo 조회
+     - todo 테이블에서 status가 ( !완료 && !삭제 )인 row를 조회.
+   - 완료된 todo 조회
+     - todo 테이블에서 status가 ( 완료 )인 row를 조회.
+   - 삭제된 todo 조회
+     - todo 테이블에서 status가 ( 삭제 )인 row를 조회.
+   - todo의 history 조회
+     - history 테이블에서 해당 todo의 tid로 조회.
 
 1. todo를 변경할 때의 flow
    - 화면해서 전달받은 tid를 이용하여 todo 테이블에서 해당 row를 update한다.
