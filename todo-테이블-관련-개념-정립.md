@@ -46,7 +46,11 @@
     - status(completed): todo 테이블에 insert된 정보로 select-insert 함
     - edited_time: 현재시간을 입력
  - todo_user_relation(insert)
-    - ddd
+    - tid: 화면으로부터 전달받은 값
+    - uid:
+      - 개인 todo: 화면으로부터 전달받은 값
+      - 파티 todo: 해당 파티에 가입된 모든 사용자의 uid
+    - status: "보통(할당됨. 수정이나 삭제된적 없음)"
 1. todo 소유 주체별 조회 방법
  - user의 todo를 조회
     - todo 테이블과 todo_user_relation 테이블에서 tid 칼럼을 join하여 조회함.
@@ -67,13 +71,13 @@
  - 화면해서 전달받은 tid를 이용하여 todo 테이블에서 해당 row를 update한다.
  - 다시 그 tid를 이용하여 todo 테이블에서 해당 row를 todo history 테이블로 select-insert하며, todo history 테이블에 없는 일부 정보는 추가한다.
  - todo(update)
-   - tid: (변경 없음)
-   - handler_id(assigner_id): 현재 수정 작업을 요청한 유저의 아이디를 화면에서 받아와 업데이트
-   - pid: (변경 없음)
-   - title: 화면으로부터 전달받은 값으로 업데이트
-   - contents: 화면으로부터 전달받은 값으로 업데이트
-   - duedate: 화면으로부터 전달받은 값으로 업데이트
-   - status(completed): "수정됨"으로 업데이트
+    - tid: (변경 없음)
+    - handler_id(assigner_id): 현재 수정 작업을 요청한 유저의 아이디를 화면에서 받아와 업데이트
+    - pid: (변경 없음)
+    - title: 화면으로부터 전달받은 값으로 업데이트
+    - contents: 화면으로부터 전달받은 값으로 업데이트
+    - duedate: 화면으로부터 전달받은 값으로 업데이트
+    - status(completed): "수정됨"으로 업데이트
  - todo_history(insert)
     - hid: auto increment를 이용해 자동 생성
     - title: todo 테이블에 insert된 정보로 select-insert 함
