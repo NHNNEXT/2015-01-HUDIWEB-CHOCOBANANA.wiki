@@ -25,7 +25,8 @@
  - todo_history 테이블
    - 위에서 가져온 tid를 이용해 지금 insert 한 row를 todo history 테이블로 select-insert하며, todo history 테이블에 없는 일부 정보는 추가한다.
  - todo_user_relation 테이블
-   - 화면에서 전송받은 pid가 -1이라면(개인 todo라면) 
+   - 화면에서 전송받은 pid가 -1이라면(개인 todo라면) 현재 작업을 요청한 user의 uid와 새 tid를 이용하여 1건을 insert 한다.
+   - 화면에서 전송받은 pid가 -1이 아니라면(파티 todo라면) 해당 파티에 속한 모든 user의 수만큼 insert 한다. 
  - todo(insert)
    - tid: auto increment를 이용해 자동 생성
    - handler_id(assigner_id): 해당 todo 생성을 요청한 유저의 id
@@ -44,6 +45,8 @@
    - duedate: todo 테이블에 insert된 정보로 select-insert 함
    - status(completed): todo 테이블에 insert된 정보로 select-insert 함
    - edited_time: 현재시간을 입력
+ - todo_user_relation(insert)
+   - ddd
 1. todo 소유 주체별 조회 방법
  - user의 todo를 조회
    - todo 테이블과 todo_user_relation 테이블에서 tid 칼럼을 join하여 조회함.
