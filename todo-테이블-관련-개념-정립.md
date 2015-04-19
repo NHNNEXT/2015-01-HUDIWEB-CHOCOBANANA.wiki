@@ -49,18 +49,18 @@
     - ddd
 1. todo 소유 주체별 조회 방법
  - user의 todo를 조회
-   - todo 테이블과 todo_user_relation 테이블에서 tid 칼럼을 join하여 조회함.
-   - where절은 todo_user_relation 테이블의 uid 칼럼을 이용함.
+    - todo 테이블과 todo_user_relation 테이블에서 tid 칼럼을 join하여 조회함.
+    - where절은 todo_user_relation 테이블의 uid 칼럼을 이용함.
  - party의 todo를 조회
-   - todo 테이블만으로 조회 가능
-   - where절은 todo 테이블의 pid 칼럼을 이용함.
+    - todo 테이블만으로 조회 가능
+    - where절은 todo 테이블의 pid 칼럼을 이용함.
 1. todo 상태별 조회 방법
  - 진행중인 todo 조회
-   - todo 테이블에서 status가 ( !완료 && !삭제 )인 row를 조회.
+    - todo 테이블에서 status가 ( !완료 && !삭제 )인 row를 조회.
  - 완료된 todo 조회
-   - todo 테이블에서 status가 ( 완료 )인 row를 조회.
+    - todo 테이블에서 status가 ( 완료 )인 row를 조회.
  - 삭제된 todo 조회
-   - todo 테이블에서 status가 ( 삭제 )인 row를 조회.
+    - todo 테이블에서 status가 ( 삭제 )인 row를 조회.
  - todo의 history 조회
    - history 테이블에서 해당 todo의 tid로 조회.
 1. todo를 변경할 때의 flow
@@ -75,14 +75,14 @@
    - duedate: 화면으로부터 전달받은 값으로 업데이트
    - status(completed): "수정됨"으로 업데이트
  - todo_history(insert)
-   - hid: auto increment를 이용해 자동 생성
-   - title: todo 테이블에 insert된 정보로 select-insert 함
-   - contents: todo 테이블에 insert된 정보로 select-insert 함
-   - duedate: todo 테이블에 insert된 정보로 select-insert 함
-   - status(completed): todo 테이블에 insert된 정보로 select-insert 함
-   - handled_time: 현재시간을 입력
-   - tid: todo 테이블에 insert된 정보로 select-insert 함
-   - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
+    - hid: auto increment를 이용해 자동 생성
+    - title: todo 테이블에 insert된 정보로 select-insert 함
+    - contents: todo 테이블에 insert된 정보로 select-insert 함
+    -  duedate: todo 테이블에 insert된 정보로 select-insert 함
+    - status(completed): todo 테이블에 insert된 정보로 select-insert 함
+    - handled_time: 현재시간을 입력
+    - tid: todo 테이블에 insert된 정보로 select-insert 함
+    - handler_id(editer_id): todo 테이블에 insert된 정보로 select-insert 함
 1. todo를 완료할 때의 flow
  - todo를 변경할 때와 동일. 
  - 대신 status(completed)의 값은 "완료"
