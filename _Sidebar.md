@@ -3,7 +3,7 @@
 - [포토샵 파일](http://adobe.ly/1F5vR3G)
 - [[서비스 기능명세서|서비스 기능명세서]]
 - [[todo 테이블 관련 개념 정립|todo 테이블 관련 개념 정립]]
-- [ERD](https://dl.dropboxusercontent.com/u/6362208/outerShare/UbuntuduERD.html)
+- [ERD](https://www.lucidchart.com/documents/view/54781f28-721a-4a8a-9fae-7339bff46ae3)
 
 ### 개발
 - [[서버셋팅과정|서버에-개발환경-세팅-A-to-Z:-서버-접속부터-웹어플리케이션-실행까지]]
