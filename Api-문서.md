@@ -28,7 +28,7 @@
 ```
 
 #### 개인별페이지의 todo 추가하기
-- url: POST /personal/todo 
+- url: POST /personal/todo -> *personal페이지에서 파티 투두도 추가 가능하기 때문에 uri를 /todo/add로 바꿔야 하는 게 아닐까?*
 - 설명: parameter를 parsing하여 todoEntity를 만들고, todo 테이블에 새로운 투두를 추가한다. content_history, todo_user_relation 테이블에도 새로운 row를 추가한다. (모든과정은 트랜잭션으로 일어나야 한다.) 그리고 새롭게 추가된 투두를 json객체로 반환한다.
 - 서버에서 오는 데이터 예시:
 ```json
