@@ -66,3 +66,33 @@
  { "gid" : "2",
  "gname" : "helu"}]
 ```
+
+#### 해당 파티의 투두 리스트 가져오기
+- url: GET /party/todo/{pid}
+- param: null
+- 설명: 
+- 서버에서 오는 데이터 예시:
+```json
+[{"tid":69,
+"pid":1,
+"title":"final project",
+"contents":"디비 기말 프로젝트",
+"dueDate":"2015-05-21 09:26:16.0",
+"status":"todo01",
+"editerId":1,
+"partyName":null},
+{"tid":70,"pid":1,
+"title":"final report",
+"contents":"디비 기말 레포트",
+"dueDate":"2015-05-26 00:00:00.0",
+"status":"todo01",
+"editerId":1,
+"partyName":null},
+{"tid":71,
+"pid":1,
+"title":"final exam",
+"contents":"디비 기말 고사",
+"dueDate":"2015-05-28 00:00:00.0",
+"status":"todo01",
+"editerId":1,"partyName":null}]
+```
