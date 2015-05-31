@@ -103,5 +103,5 @@
 - 설명: 로그아웃을 요청하면, 세션처리를 한 뒤 아래의 데이터를 반환합니다. 프론트에서는 ajax요청을 보낸 뒤, result.status가 sccess이면, result.uri로 이동하면 됩니다.
 - 서버에서 오는 데이터 예시:
 ```json
-["status": "success", "uri": "/"]
+[{"status": "success", "uri": "/"}]
 ```
