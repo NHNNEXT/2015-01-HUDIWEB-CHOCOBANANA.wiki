@@ -105,3 +105,8 @@
 ```json
 [{"status": "success", "uri": "/"}]
 ```
+
+#### 투두 업데이트
+- url: PUT /todo
+- param:  "tid=" + tid + "&title_edit=" + title_edit + "&note_edit=" + note_edit + "&due_date_edit=" + due_date_edit;
+- 설명: 투두 업데이트를 요청하면, 투두 테이블을 업데이트, 투두 히스토리 테이블에 레코드를 추가한 뒤, 업데이트한 투두를 json 형태로 반환한다.
