@@ -57,8 +57,7 @@
 - week 13
     - [[5월 25일 월|0525 월]]
 - week 14
-    - [[최종 발표자료|(https://googledrive.com/host/0ByEc6IwIW3HzMHpaU0dfQjNjSVU/finalPPT.pdf)]]
-
+    - [최종발표자료](https://googledrive.com/host/0ByEc6IwIW3HzMHpaU0dfQjNjSVU/finalPPT.pdf)
 
 ### 교수님 코멘트
 - [[week 4|0330 교수님 코멘트 정리]]
